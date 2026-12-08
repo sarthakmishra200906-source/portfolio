@@ -1,22 +1,42 @@
-import React from 'react'
-import Card from './Card'
+import React from "react";
+import Card from "./Card";
 
-export default function Project() {
+export default function Project({ mode }) {
+  let projectStyles = {};
+
+  if (mode === "dark") {
+    projectStyles = {
+      section: "bg-stone-950 text-stone-100",
+      grid: "bg-stone-900/50 border border-stone-800/80",
+      heading: "text-stone-100",
+    };
+  } else {
+    projectStyles = {
+      section: "bg-stone-50 text-stone-900",
+      grid: "bg-stone-100/80 border border-stone-200",
+      heading: "text-stone-900",
+    };
+  }
+
   return (
-      <div className="flex flex-col items-center justify-center text-center h-fit w-full bg-linear-to-b from-black via-stone-900 to-stone-950 ">
-        <h1 className="text-3xl font-bold mb-4">MY PROJECTS</h1>
-       <div>
-         <div>
-            <Card />
-            <Card />
-            <Card />
-        </div>
-         <div>
-            <Card />
-            <Card />
-            <Card />
-         </div>
-       </div>
+    <section
+      id="projects"
+      className={`flex flex-col items-center justify-center text-center w-full py-12 px-4 ${projectStyles.section}`}
+    >
+      <h2 className={`text-3xl font-bold mb-8 ${projectStyles.heading}`}>
+        MY PROJECTS
+      </h2>
+
+      <div
+        className={`w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 rounded-xl ${projectStyles.grid}`}
+      >
+        <Card mode={mode} />
+        <Card mode={mode} />
+        <Card mode={mode} />
+        <Card mode={mode} />
+        <Card mode={mode} />
+        <Card mode={mode} />
       </div>
-  )
+    </section>
+  );
 }
