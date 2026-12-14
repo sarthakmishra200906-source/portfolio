@@ -1,6 +1,15 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-export default function Card({ mode }) {
+export default function Card({
+  mode = "dark",
+  title = "",
+  image = "https://via.placeholder.com/300",
+  imageAlt = "Card Image",
+  description = "This is a card component. You can add any content here, such as text, images, or other components....",
+  buttonText = "View Projects",
+  to = "/detailed-project",
+}) {
   let cardStyles = {};
 
   if (mode === "dark") {
@@ -23,22 +32,22 @@ export default function Card({ mode }) {
     >
       <div className="w-full h-48">
         <img
-          src="https://via.placeholder.com/300"
-          alt="Card Image"
+          src={image}
+          alt={imageAlt}
           className="h-full w-full object-cover"
         />
       </div>
 
       <div className="flex flex-col items-center p-4 pb-6 gap-4">
+        {title && (
+          <h3 className={`${cardStyles.text} text-lg font-semibold`}>{title}</h3>
+        )}
         <p className={`${cardStyles.text} text-center text-sm`}>
-          This is a card component. You can add any content here, such as text, images, or other components....
+          {description}
         </p>
-        <a
-          href="#projects"
-          className={`inline-block ${cardStyles.btn} px-4 py-2 rounded-lg transition-colors`}
-        >
-          View Projects
-        </a>
+       <Link to={to} className={`inline-block ${cardStyles.btn} px-4 py-2 rounded-lg transition-colors`}>
+         {buttonText}
+       </Link>
       </div>
     </div>
   );

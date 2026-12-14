@@ -13,7 +13,14 @@ const webSkills = [
 
 const programmingSkills = ["C", "Python", "Java"];
 
-export default function Skills({ mode }) {
+export default function Skills({
+  mode = "dark",
+  sectionTitle = "My Skills",
+  webDevelopmentTitle = "WEB DEVELOPMENT",
+  programmingTitle = "PROGRAMMING",
+  webSkills: displayedWebSkills = webSkills,
+  programmingSkills: displayedProgrammingSkills = programmingSkills,
+}) {
   let skillsStyles = {};
   let sectionClases = "";
 
@@ -40,7 +47,7 @@ export default function Skills({ mode }) {
       id="skills"
       className={`flex flex-col items-center justify-center w-full px-4 py-12 ${sectionClases}`}
     >
-      <h2 className="text-3xl font-bold mb-8 text-center">My Skills</h2>
+      <h2 className="text-3xl font-bold mb-8 text-center">{sectionTitle}</h2>
 
       <div
         className={`grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl w-full ${skillsStyles.bg} ${skillsStyles.text} p-6 rounded-lg`}
@@ -50,10 +57,10 @@ export default function Skills({ mode }) {
           className={`${skillsStyles.card} border border-l-4 border-l-amber-400 rounded-xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
         >
           <h3 className="text-xl font-bold text-amber-500 mb-4 tracking-wide">
-            WEB DEVELOPMENT
+            {webDevelopmentTitle}
           </h3>
           <div className="flex flex-wrap gap-2.5">
-            {webSkills.map((skill) => (
+            {displayedWebSkills.map((skill) => (
               <span
                 key={skill}
                 className={`${skillsStyles.pill} border text-sm font-medium px-3.5 py-1.5 rounded-full hover:border-amber-400 transition-colors`}
@@ -69,10 +76,10 @@ export default function Skills({ mode }) {
           className={`${skillsStyles.card} border border-l-4 border-l-amber-400 rounded-xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
         >
           <h3 className="text-xl font-bold text-amber-500 mb-4 tracking-wide">
-            PROGRAMMING
+            {programmingTitle}
           </h3>
           <div className="flex flex-wrap gap-2.5">
-            {programmingSkills.map((skill) => (
+            {displayedProgrammingSkills.map((skill) => (
               <span
                 key={skill}
                 className={`${skillsStyles.pill} border text-sm font-medium px-3.5 py-1.5 rounded-full hover:border-amber-400 transition-colors`}

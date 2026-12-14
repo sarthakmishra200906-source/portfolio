@@ -1,7 +1,10 @@
-import React from "react";
 import Card from "./Card";
+import { projectsData } from "../data/projectsData";
 
-export default function Project({ mode }) {
+export default function Project({
+  mode = "dark",
+  sectionTitle = "MY PROJECTS",
+}) {
   let projectStyles = {};
 
   if (mode === "dark") {
@@ -24,18 +27,22 @@ export default function Project({ mode }) {
       className={`flex flex-col items-center justify-center text-center w-full py-12 px-4 ${projectStyles.section}`}
     >
       <h2 className={`text-3xl font-bold mb-8 ${projectStyles.heading}`}>
-        MY PROJECTS
+        {sectionTitle}
       </h2>
 
       <div
         className={`w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 rounded-xl ${projectStyles.grid}`}
       >
-        <Card mode={mode} />
-        <Card mode={mode} />
-        <Card mode={mode} />
-        <Card mode={mode} />
-        <Card mode={mode} />
-        <Card mode={mode} />
+        {projectsData.map((project) => (
+          <Card
+            key={project.id}
+            mode={mode}
+            title={project.title}
+            description={project.shortDesc}
+            to={`/detailed-project/${project.id}`}
+            buttonText="View Project"
+          />
+        ))}
       </div>
     </section>
   );

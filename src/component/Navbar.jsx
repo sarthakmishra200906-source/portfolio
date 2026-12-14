@@ -1,4 +1,17 @@
-export default function Navbar({ mode, togglemode }) {
+import { Link } from "react-router-dom";//used to link and wire diffrent button on site
+const defaultLinks = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Project", to: "/projects" },
+  { label: "Contact", to: "/contact", className: "hover:text-amber-500" },
+  { label: "Skill", to: "/skills" },
+];
+
+export default function Navbar({
+  mode = "dark",
+  togglemode,
+  links = defaultLinks,
+}) {
   let themesClases = "";
   let linkHover = "";
 
@@ -13,31 +26,13 @@ export default function Navbar({ mode, togglemode }) {
   return (
     <nav className={`sticky top-0 z-50 w-full px-4 py-3 flex items-center ${themesClases}`}>
       <ul className="flex items-center gap-4 sm:gap-8 md:gap-12 lg:gap-20">
-        <li>
-          <a href="#home" className={`${linkHover}`}>
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="#about" className={`${linkHover}`}>
-            About
-          </a>
-        </li>
-        <li>
-          <a href="#projects" className={`${linkHover}`}>
-            Projects
-          </a>
-        </li>
-        <li>
-          <a href="#contact" className={`${linkHover}`}>
-            Contact
-          </a>
-        </li>
-        <li>
-          <a href="#skills" className={`${linkHover}`}>
-            Skills
-          </a>
-        </li>
+        {links.map(({ label, to, className }) => (
+          <li key={`${to}-${label}`}>
+            <Link to={to} className={className || linkHover}>
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
 
       <button

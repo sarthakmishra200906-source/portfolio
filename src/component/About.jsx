@@ -1,6 +1,11 @@
 import React from "react";
 
-export default function About({ mode }) {
+export default function About({
+  mode = "dark",
+  sectionTitle = "About Me",
+  description = "I am a passionate web developer with a strong focus on creating visually appealing and user-friendly websites. I specialize in front-end development, utilizing modern technologies to bring ideas to life.",
+  description2 = "I am dedicated to continuous learning and staying up-to-date with the latest industry trends. I thrive in collaborative environments, where I can contribute my skills and learn from others. My goal is to create impactful digital experiences that leave a lasting impression on users.",
+}) {
   let aboutStyles = {};
 
   if (mode === "dark") {
@@ -19,17 +24,17 @@ export default function About({ mode }) {
 
   return (
     <section
-      id="about"
+      id ="about"
       className={`flex flex-col items-center justify-center text-center w-full py-12 px-4 transition-colors duration-300 ${aboutStyles.section}`}
     >
-      <h2 className="text-3xl font-bold mb-6">About</h2>
+      <h2 className="text-3xl font-bold mb-6">{sectionTitle}</h2>
 
       <div className={`${aboutStyles.card} max-w-3xl p-6 sm:p-8 rounded-xl space-y-4`}>
         <p className="text-base sm:text-lg leading-relaxed">
-          I am a passionate Computer Science student at NIST Berhampur, with a strong focus on MERN Development, Data Structures and Algorithms (DSA), Open Source contributions, and building real-world web applications. I am constantly seeking opportunities to enhance my skills and contribute to innovative projects.
+         {description}
         </p>
         <p className={`${aboutStyles.muted} text-base sm:text-lg leading-relaxed`}>
-          My goal is to create impactful solutions through technology and collaborate with like-minded individuals in the tech community. I am eager to learn, grow, and make a positive impact in the world of software development.
+          {description2}
         </p>
       </div>
     </section>
